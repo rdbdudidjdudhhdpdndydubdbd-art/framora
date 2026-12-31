@@ -5,10 +5,10 @@ export default {
     extend: {
       colors: {
         brand: {
-          dark: '#2d3a2e',
-          green: '#3d5a3e',
-          light: '#f5f3ef',
-          cream: '#faf8f5',
+          dark: '#16324f',
+          green: '#0284c7',
+          light: '#e8f3fe',
+          cream: '#f2f8ff',
         },
       },
       fontFamily: {

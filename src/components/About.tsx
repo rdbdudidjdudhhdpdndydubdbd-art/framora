@@ -51,7 +51,7 @@ export default function About({ language }: { language: Language }) {
   return (
     <section
       id="about"
-      className="snap-section flex min-h-screen items-center bg-brand-light py-20 md:py-28"
+      className="snap-section flex min-h-screen items-center py-20 md:py-28"
     >
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-center md:gap-16 lg:px-8">
         <div
@@ -60,7 +60,7 @@ export default function About({ language }: { language: Language }) {
           className={`mx-auto w-full max-w-sm transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] md:max-w-none ${revealClass(portrait.revealed)}`}
         >
           {portraitFailed ? (
-            <div className="flex aspect-[3/4] w-full items-center justify-center border border-brand-dark/10 bg-brand-dark/5">
+            <div className="glass-card flex aspect-[3/4] w-full items-center justify-center rounded-[2rem]">
               <Triangle
                 aria-hidden="true"
                 className="h-10 w-10 fill-brand-dark/25 text-brand-dark/25"
@@ -71,7 +71,7 @@ export default function About({ language }: { language: Language }) {
               src={PORTRAIT_URL}
               alt={copy.portraitLabel}
               onError={() => setPortraitFailed(true)}
-              className="aspect-[3/4] w-full border border-brand-dark/10 object-cover"
+              className="aspect-[3/4] w-full rounded-[2rem] object-cover shadow-[0_24px_50px_-20px_rgba(14,90,168,0.5)] ring-1 ring-white/70"
             />
           )}
           <p className="mt-3 text-center text-xs uppercase tracking-[0.25em] text-brand-dark/40">

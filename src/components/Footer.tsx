@@ -23,9 +23,9 @@ export default function Footer({ language }: { language: Language }) {
   return (
     <footer
       id="contact"
-      className="snap-section flex min-h-screen flex-col items-center justify-center border-t border-brand-dark/10 bg-brand-cream py-16 md:py-20"
+      className="snap-section flex min-h-screen flex-col items-center justify-center py-16 md:py-20"
     >
-      <div className="mx-auto w-full max-w-7xl px-6 text-center lg:px-8">
+      <div className="glass-card mx-auto w-full max-w-3xl rounded-[2rem] px-6 py-14 text-center lg:px-8">
         <h2 className="font-helvetica-neue text-2xl tracking-tight text-brand-dark md:text-3xl">
           {copy.heading}
         </h2>
@@ -33,7 +33,7 @@ export default function Footer({ language }: { language: Language }) {
         <a
           href={`mailto:${CONTACT_EMAIL}`}
           aria-label={`${copy.emailLabel}（${CONTACT_EMAIL}）`}
-          className="mt-6 inline-block border-b border-brand-dark/30 pb-1 text-lg text-brand-dark transition-opacity hover:opacity-70"
+          className="glass-btn mt-6 inline-block rounded-full px-6 py-3 text-lg text-sky-700"
         >
           {CONTACT_EMAIL}
         </a>
