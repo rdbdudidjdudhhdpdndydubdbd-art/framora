@@ -4,15 +4,13 @@ import AdminPage from './AdminPage'
 import About from './components/About'
 import Footer from './components/Footer'
 import Works from './components/Works'
+import GlobeHero from './components/GlobeHero'
 import {
   photoCategories,
   type Language,
   type PhotoCategory,
   type PhotoFilter,
 } from './types'
-
-const VIDEO_URL =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260820_010308_b1636845-4c15-4ab6-b0c9-9a29bfb0c6e3.mp4'
 
 type Translation = {
   navigation: {
@@ -227,7 +225,7 @@ function Navbar({
         aria-label={copy.accessibility.primaryNavigation}
         className={`fixed left-0 right-0 top-0 z-50 transition duration-300 ${
           isScrolled
-            ? 'bg-brand-cream/90 shadow-sm backdrop-blur-md'
+            ? 'glass-card shadow-sm'
             : 'bg-transparent'
         }`}
       >
@@ -297,7 +295,7 @@ function Navbar({
       <div
         id="mobile-menu"
         aria-hidden={!isMenuOpen}
-        className={`fixed inset-0 z-40 bg-brand-cream transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
+        className={`fixed inset-0 z-40 bg-sky-50/95 backdrop-blur-xl transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
           isMenuOpen
             ? 'pointer-events-auto opacity-100'
             : 'pointer-events-none opacity-0'
@@ -379,84 +377,30 @@ function Hero({
   copy: Translation
   onCategorySelect: (category: PhotoCategory) => void
 }) {
-  const [videoFailed, setVideoFailed] = useState(false)
-  // 下滑进度 0→1：驱动视频视差与文案淡出，让首屏平滑过渡到作品区。
-  const [scrollProgress, setScrollProgress] = useState(0)
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    let frame = 0
-    const handleScroll = () => {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
-        setScrollProgress(Math.min(window.scrollY / window.innerHeight, 1))
-      })
-    }
-
-    handleScroll()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', handleScroll)
-    }
-  }, [])
-
   return (
-    <section
-      id="hero"
-      className="snap-section relative h-screen min-h-[700px] w-full overflow-hidden bg-brand-cream"
-    >
-      {!videoFailed && (
-        <div
-          className="absolute inset-0 will-change-transform"
-          style={{ transform: `translateY(${scrollProgress * 120}px) scale(1.05)` }}
-        >
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            onError={() => setVideoFailed(true)}
-            className="h-full w-full object-cover object-bottom"
-          >
-            <source src={VIDEO_URL} type="video/mp4" />
-          </video>
-        </div>
-      )}
-
-      {/* 底部渐变：视频平滑融入下方作品区的米色背景 */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-40 bg-gradient-to-b from-transparent to-brand-cream md:h-56" />
-
-      <div
-        className="relative z-10 mx-auto flex max-w-7xl flex-col items-start px-6 pt-28 md:pt-36 lg:px-8 will-change-transform"
-        style={{
-          opacity: Math.max(1 - scrollProgress * 1.25, 0),
-          transform: `translateY(${scrollProgress * -32}px)`,
-        }}
-      >
+    <section id="hero" className="relative w-full overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_80%_-10%,rgba(56,165,248,0.25),transparent),radial-gradient(50rem_26rem_at_0%_20%,rgba(125,196,255,0.22),transparent)]" />
+      <div className="relative mx-auto max-w-7xl px-6 pb-16 pt-28 md:pt-36 lg:px-8">
         <a
           href="#works"
-          className="animate-fade-up stagger-3 mb-5 inline-flex items-center gap-2 rounded-full border border-brand-dark/15 bg-white/60 px-4 py-2 backdrop-blur-sm transition-colors hover:bg-white/80 md:mb-6"
+          className="glass-chip animate-fade-up stagger-3 mb-5 inline-flex items-center gap-2 rounded-full px-4 py-2 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 md:mb-6"
         >
-          <span className="text-sm text-brand-dark">
-            {copy.announcement}
-          </span>
-          <ArrowRight
-            aria-hidden="true"
-            className="h-3.5 w-3.5 text-brand-dark"
-          />
+          <span className="text-sm text-brand-dark">{copy.announcement}</span>
+          <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-sky-600" />
         </a>
 
         <h1 className="animate-fade-up stagger-4 max-w-4xl text-left font-helvetica-neue text-3xl leading-[1.05] tracking-tight text-brand-dark sm:text-4xl md:text-5xl lg:text-6xl">
           {copy.headline.firstLine}
           {language === 'en' && (
             <>
-              <br className="hidden sm:block" />{' '}
-              {copy.headline.secondLine}
+              <br className="hidden sm:block" /> {copy.headline.secondLine}
             </>
           )}
         </h1>
+
+        <div className="animate-fade-up stagger-5 mt-10">
+          <GlobeHero language={language} />
+        </div>
 
         <CategoryLinks copy={copy} onCategorySelect={onCategorySelect} />
       </div>

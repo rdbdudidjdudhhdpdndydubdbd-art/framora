@@ -131,7 +131,7 @@ function PhotoViewer({
       role="dialog"
       aria-modal="true"
       aria-label={title || copy.photograph}
-      className="animate-zoom-in fixed inset-0 z-[100] flex items-center justify-center bg-black/95 px-5 py-6 text-white md:px-12 md:py-8"
+      className="animate-zoom-in fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/80 backdrop-blur-xl px-5 py-6 text-white md:px-12 md:py-8"
     >
       <button
         type="button"
@@ -223,7 +223,7 @@ function PhotoCard({
         height: `${rowHeight}px`,
         transitionDelay: `${delay}ms`,
       }}
-      className={`shrink-0 text-left transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`group relative shrink-0 overflow-hidden rounded-[1.6rem] text-left shadow-[0_18px_40px_-18px_rgba(14,90,168,0.45)] ring-1 ring-white/70 transition-all duration-700 ease-[cubic-bezier(0.34,1.3,0.64,1)] hover:-translate-y-1.5 hover:shadow-[0_28px_50px_-18px_rgba(14,90,168,0.55)] ${
         revealed
           ? 'translate-y-0 scale-100 opacity-100 blur-0'
           : 'translate-y-6 scale-[0.97] opacity-0 blur-[2px]'
@@ -233,8 +233,13 @@ function PhotoCard({
         src={withBase(photo.thumbnailUrl)}
         alt={title || copy.photograph}
         loading="lazy"
-        className="block h-full w-full object-cover transition duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02] hover:shadow-xl"
+        className="block h-full w-full object-cover transition duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
       />
+      {title && (
+        <span className="glass-chip pointer-events-none absolute bottom-3 left-3 max-w-[85%] truncate rounded-full px-3 py-1 text-xs text-slate-700 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-y-0 group-hover:opacity-100 translate-y-2">
+          {title}
+        </span>
+      )}
     </button>
   )
 }
@@ -380,7 +385,7 @@ export default function Works({
     <section
       id="works"
       ref={sectionRef}
-      className={`snap-section min-h-screen bg-brand-cream py-20 transition-all duration-700 ease-out md:py-28 ${
+      className={`snap-section min-h-screen py-20 transition-all duration-700 ease-out md:py-28 ${
         revealed ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
       }`}
     >
@@ -392,7 +397,7 @@ export default function Works({
           <div
             role="group"
             aria-label={copy.title}
-            className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm tracking-wide text-brand-dark"
+            className="mt-6 flex flex-wrap items-center gap-2.5 text-sm tracking-wide"
           >
             {photoFilters.map((filter) => (
               <button
@@ -400,8 +405,10 @@ export default function Works({
                 type="button"
                 aria-pressed={selectedCategory === filter}
                 onClick={() => onCategoryChange(filter)}
-                className={`transition-opacity hover:opacity-70 ${
-                  selectedCategory === filter ? 'opacity-100' : 'opacity-40'
+                className={`rounded-full px-4 py-1.5 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 ${
+                  selectedCategory === filter
+                    ? 'bg-sky-600 text-white shadow-lg shadow-sky-600/30'
+                    : 'glass-chip text-slate-600'
                 }`}
               >
                 {copy.categories[filter]}

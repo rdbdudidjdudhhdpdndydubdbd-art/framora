@@ -14,7 +14,7 @@ html {
 
 body {
   min-width: 320px;
-  background: #faf8f5;
+  background: linear-gradient(180deg,#eef6ff 0%,#f7fbff 45%,#eef6ff 100%); color:#1e293b;
   font-family: 'Helvetica Neue Light', Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -74,3 +74,30 @@ button {
     animation-delay: 0ms;
   }
 }
+
+/* 液态玻璃拟态（旅行足迹动画同款 UI 语言） */
+.glass-card{
+  background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.38));
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 24px 60px -24px rgba(14,90,168,.35),inset 0 1px 0 rgba(255,255,255,.9);
+  backdrop-filter:blur(18px) saturate(1.5);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);
+}
+.glass-chip{
+  background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(255,255,255,.45));
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 10px 30px -14px rgba(14,90,168,.35),inset 0 1px 0 rgba(255,255,255,.95);
+  backdrop-filter:blur(14px) saturate(1.5);
+  -webkit-backdrop-filter:blur(14px) saturate(1.5);
+}
+.glass-btn{
+  background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,255,255,.5));
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 10px 24px -12px rgba(14,90,168,.4),inset 0 1px 0 #fff;
+  backdrop-filter:blur(12px);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s;
+}
+.glass-btn:hover{transform:translateY(-2px) scale(1.04)}
+.glass-btn:active{transform:scale(.96)}
+.spring-hover{transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .45s}
+.spring-hover:hover{transform:translateY(-6px) scale(1.015)}
